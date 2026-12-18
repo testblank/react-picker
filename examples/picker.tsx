@@ -1,57 +1,82 @@
-import { useState } from "react";
-import { createRoot } from "react-dom/client";
-import "../src/index.css";
+/* eslint:disable:no-console */
+import * as React from 'react';
+import { createRoot } from 'react-dom/client';
+import '../src/index.css';
 
-import Picker from "../src/Picker";
+import Picker from '../src/Picker';
 
-const itemCount = 10;
+let count = 0;
+const len = 10;
 
-function PickerDemo() {
-  const [start, setStart] = useState(0);
-  const [value, setValue] = useState(String(itemCount / 2));
-  const [disabled, setDisabled] = useState(false);
+class PickerDemo extends React.Component<any, any> {
+  state = {
+    disabled: false,
+    items: this.getItems(count),
+    value: `${count + len / 2}`,
+  };
 
-  const items = Array.from({ length: itemCount }, (_, index) => start + index);
+  onChange = (value: any) => {
+    console.log('onChange', value);
+    this.setState({
+      value,
+    });
+  };
 
-  function showNextItems() {
-    const nextStart = start + itemCount;
-    setStart(nextStart);
-    setValue(String(nextStart));
+  onScrollChange = (value: any) => {
+    console.log('onScrollChange', value);
+  };
+
+  disable = () => {
+    this.setState({
+      disabled: !this.state.disabled,
+    });
+  };
+
+  getItems(start: any) {
+    const items: any[] = [];
+    for (let i = start; i < start + len; i++) {
+      items.push(
+        <Picker.Item
+          value={i + ''}
+          key={i}
+        >
+          {count} {i}
+        </Picker.Item>,
+      );
+    }
+    return items;
   }
 
-  return (
-    <main style={{ background: "#f5f5f9", padding: 10 }}>
-      <h1>Picker</h1>
-      <div>
-        <button type="button" onClick={showNextItems}>
-          Show next items
-        </button>{" "}
-        <button
-          type="button"
-          onClick={() => setDisabled((current) => !current)}
-        >
-          {disabled ? "Enable picker" : "Disable picker"}
+  rerender = () => {
+    count += len;
+    const items = this.getItems(count);
+    this.setState({
+      items,
+      value: String(count),
+    });
+  };
+
+  render() {
+    return (
+      <div style={{ background: '#f5f5f9', padding: 10 }}>
+        <button onClick={this.rerender}>rerender</button>
+        &nbsp;
+        <button onClick={this.disable}>
+          {this.state.disabled ? 'enable' : 'disable'}
         </button>
+        <Picker
+          selectedValue={this.state.value}
+          disabled={this.state.disabled}
+          onValueChange={this.onChange}
+          onScrollChange={this.onScrollChange}
+        >
+          {this.state.items}
+        </Picker>
       </div>
-      <Picker
-        selectedValue={value}
-        disabled={disabled}
-        onValueChange={(nextValue: string) => setValue(nextValue)}
-      >
-        {items.map((item) => (
-          <Picker.Item key={item} value={String(item)}>
-            {start} {item}
-          </Picker.Item>
-        ))}
-      </Picker>
-    </main>
-  );
+    );
+  }
 }
 
-const container = document.getElementById("__react-content");
-
-if (!container) {
-  throw new Error('Missing root element with id "__react-content".');
-}
-
-createRoot(container).render(<PickerDemo />);
+const container = document.getElementById('__react-content');
+const root = createRoot(container!); // createRoot(container!) if you use TypeScript
+root.render(<PickerDemo tab="home" />);

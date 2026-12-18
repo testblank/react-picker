@@ -7,7 +7,7 @@ iOS-style scroll picker for React (web). A maintained fork of
 
 ## Install
 
-```
+```text
 npm install sh-react-picker
 ```
 
@@ -18,18 +18,46 @@ Requires `react` and `react-dom` >= 16.8 (tested with 18 and 19). Ships ESM, Com
 Import the stylesheet once, then use the components:
 
 ```jsx
-import { Picker, MultiPicker } from "sh-react-picker";
-import "sh-react-picker/style.css";
+import { Picker, MultiPicker } from 'sh-react-picker';
+import 'sh-react-picker/style.css';
 
-<MultiPicker selectedValue={value} onValueChange={(v) => setValue(v)}>
+<MultiPicker
+  selectedValue={value}
+  onValueChange={(v) => setValue(v)}
+>
   <Picker indicatorClassName="my-picker-indicator">
-    <Picker.Item className="my-picker-view-item" value="1">one</Picker.Item>
-    <Picker.Item className="my-picker-view-item" value="2">two</Picker.Item>
-    <Picker.Item className="my-picker-view-item" value="3">three</Picker.Item>
+    <Picker.Item
+      className="my-picker-view-item"
+      value="1"
+    >
+      one
+    </Picker.Item>
+    <Picker.Item
+      className="my-picker-view-item"
+      value="2"
+    >
+      two
+    </Picker.Item>
+    <Picker.Item
+      className="my-picker-view-item"
+      value="3"
+    >
+      three
+    </Picker.Item>
   </Picker>
   <Picker indicatorClassName="my-picker-indicator">
-    <Picker.Item className="my-picker-view-item" value="11">eleven</Picker.Item>
-    <Picker.Item className="my-picker-view-item" value="12">twelve</Picker.Item>
+    <Picker.Item
+      className="my-picker-view-item"
+      value="11"
+    >
+      eleven
+    </Picker.Item>
+    <Picker.Item
+      className="my-picker-view-item"
+      value="12"
+    >
+      twelve
+    </Picker.Item>
   </Picker>
 </MultiPicker>;
 ```

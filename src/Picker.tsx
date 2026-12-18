@@ -3,7 +3,6 @@ import classNames from "classnames";
 
 import PickerMixin from "./PickerMixin";
 
-import "../assets/index.css";
 
 export interface IPickerProps {
   disabled?: boolean;
@@ -260,7 +259,13 @@ class Picker extends React.Component<IPickerProp & IPickerProps, any> {
     nextProps: IPickerProp & IPickerProps,
     state: any
   ) {
-    if (state.selectedValue !== nextProps?.selectedValue) {
+    // Only sync from props when controlled; otherwise an uncontrolled picker
+    // (no `selectedValue`, or `defaultSelectedValue`) would lose its value.
+    if (
+      nextProps &&
+      "selectedValue" in nextProps &&
+      state.selectedValue !== nextProps.selectedValue
+    ) {
       return {
         selectedValue: nextProps.selectedValue,
       };
@@ -286,12 +291,14 @@ class Picker extends React.Component<IPickerProp & IPickerProps, any> {
 
   shouldComponentUpdate(nextProps, nextState) {
     return (
+      this.props.disabled !== nextProps.disabled ||
       this.state.selectedValue !== nextState.selectedValue ||
       this.props.children !== nextProps.children
     );
   }
 
   componentDidUpdate() {
+    this.scrollHanders.setDisabled(this.props.disabled);
     this.props.select(
       this.state.selectedValue,
       this.itemHeight,

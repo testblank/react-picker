@@ -1,125 +1,40 @@
-# sh-picker-scroll
+# sh-react-picker
 
----
+iOS-style scroll picker for React (web). A maintained fork of
+[rmc-picker](https://www.npmjs.com/package/rmc-picker), which has not been updated in years.
 
-> customed [rmc-picker](https://www.npmjs.com/package/rmc-picker) for react v18. (rmc-picker hasn't been updated 3years.)
+[![npm version](https://img.shields.io/npm/v/sh-react-picker.svg?style=flat-square)](https://www.npmjs.com/package/sh-react-picker)
 
-React Mobile Picker Component (web)
-
-[![NPM version][npm-image]][npm-url]
-![react-native](https://img.shields.io/badge/react--native-%3E%3D_0.30.0-green.svg)
-![react](https://img.shields.io/badge/react-%3E%3D_15.2.0-green.svg)
-[![build status][travis-image]][travis-url]
-[![Test coverage][coveralls-image]][coveralls-url]
-
-<!-- [![gemnasium deps][gemnasium-image]][gemnasium-url] -->
-<!-- [![npm download][download-image]][download-url] -->
-
-[npm-image]: http://img.shields.io/npm/v/rmc-picker.svg?style=flat-square
-[npm-url]: http://npmjs.org/package/rmc-picker
-[travis-image]: https://img.shields.io/travis/react-component/m-picker.svg?style=flat-square
-[travis-url]: https://travis-ci.org/react-component/m-picker
-[coveralls-image]: https://img.shields.io/coveralls/react-component/m-picker.svg?style=flat-square
-[coveralls-url]: https://coveralls.io/r/react-component/m-picker?branch=master
-[gemnasium-image]: http://img.shields.io/gemnasium/react-component/m-picker.svg?style=flat-square
-[gemnasium-url]: https://gemnasium.com/react-component/m-picker
-[node-image]: https://img.shields.io/badge/node.js-%3E=_0.10-green.svg?style=flat-square
-[node-url]: http://nodejs.org/download/
-[download-image]: https://img.shields.io/npm/dm/rmc-picker.svg?style=flat-square
-[download-url]: https://www.npmjs.com/package/sh-react-picker
-
-## Screenshots
-
-<img src="https://os.alipayobjects.com/rmsportal/fOaDvpIJukLYznc.png" width="288"/>
-
-## Development
+## Install
 
 ```
-npm i
-npm start
+npm install sh-react-picker
 ```
 
-~~## Example~~
-
-~~http://localhost:8000/examples/~~
-
-~~online example: http://cccraim.github.io/m-picker/~~
-
-~~## react-native~~
-
-<!-- ```
-npm run rn-init
-npm run watch-tsc
-react-native start
-react-native run-ios
-``` -->
-
-## install
-
-[![rmc-picker](https://nodei.co/npm/react-picker.png)](https://www.npmjs.com/package/sh-react-picker)
-
-<!-- # 4.x beta docs
-
-> If you are looking for 3.x doc, please see [rmc-picker@3.x](https://github.com/react-component/m-picker/tree/3.x) -->
+Requires `react` and `react-dom` >= 16.8 (tested with 18 and 19). Ships ESM, CommonJS and TypeScript types.
 
 ## Usage
 
+Import the stylesheet once, then use the components:
+
 ```jsx
-<MultiPicker selectedValue={this.state.value} onValueChange={this.onChange}>
+import { Picker, MultiPicker } from "sh-react-picker";
+import "sh-react-picker/style.css";
+
+<MultiPicker selectedValue={value} onValueChange={(v) => setValue(v)}>
   <Picker indicatorClassName="my-picker-indicator">
-    <Picker.Item className="my-picker-view-item" value="1">
-      one
-    </Picker.Item>
-    <Picker.Item className="my-picker-view-item" value="2">
-      two
-    </Picker.Item>
-    <Picker.Item className="my-picker-view-item" value="3">
-      three
-    </Picker.Item>
-    <Picker.Item className="my-picker-view-item" value="4">
-      four
-    </Picker.Item>
-    <Picker.Item className="my-picker-view-item" value="5">
-      five
-    </Picker.Item>
-    <Picker.Item className="my-picker-view-item" value="6">
-      six
-    </Picker.Item>
-    <Picker.Item className="my-picker-view-item" value="7">
-      seven
-    </Picker.Item>
-    <Picker.Item className="my-picker-view-item" value="8">
-      eight
-    </Picker.Item>
+    <Picker.Item className="my-picker-view-item" value="1">one</Picker.Item>
+    <Picker.Item className="my-picker-view-item" value="2">two</Picker.Item>
+    <Picker.Item className="my-picker-view-item" value="3">three</Picker.Item>
   </Picker>
   <Picker indicatorClassName="my-picker-indicator">
-    <Picker.Item className="my-picker-view-item" value="11">
-      eleven
-    </Picker.Item>
-    <Picker.Item className="my-picker-view-item" value="12">
-      twelve
-    </Picker.Item>
-    <Picker.Item className="my-picker-view-item" value="13">
-      thirteen
-    </Picker.Item>
-    <Picker.Item className="my-picker-view-item" value="14">
-      fourteen
-    </Picker.Item>
-    <Picker.Item className="my-picker-view-item" value="15">
-      fifteen
-    </Picker.Item>
-    <Picker.Item className="my-picker-view-item" value="16">
-      sixteen
-    </Picker.Item>
-    <Picker.Item className="my-picker-view-item" value="17">
-      seventeen
-    </Picker.Item>
-    <Picker.Item className="my-picker-view-item" value="18">
-      eighteen
-    </Picker.Item>
+    <Picker.Item className="my-picker-view-item" value="11">eleven</Picker.Item>
+    <Picker.Item className="my-picker-view-item" value="12">twelve</Picker.Item>
   </Picker>
-</MultiPicker>
+</MultiPicker>;
 ```
+
+`Picker` also works on its own, controlled (`selectedValue`) or uncontrolled (`defaultSelectedValue`).
 
 ## API
 
@@ -153,21 +68,19 @@ react-native run-ios
 | className(web) | additional css class of root dom node | String |         |
 | value          | value of item                         | String |         |
 
-## Test Case
+## Development
 
 ```
+npm install
+npm run dev
+npm run typecheck
 npm test
-npm run chrome-test
+npm run build
 ```
 
-## Coverage
-
-```
-npm run coverage
-```
-
-open coverage/ dir
+While the development server is running, open `/examples/picker.html` or
+`/examples/multi-picker.html` to view the demos.
 
 ## License
 
-rmc-picker is released under the MIT license.
+MIT. Based on rmc-picker (MIT).

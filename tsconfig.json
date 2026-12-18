@@ -1,13 +1,18 @@
 {
-	"compilerOptions": {
-		"strictNullChecks": false,
-		"moduleResolution": "node",
-		"jsx": "preserve",
-		"target": "es6",
-		"noImplicitAny": false,
-		"noUnusedLocals": true,
-		"baseUrl": "src",
-		"skipLibCheck": true,
-		"allowSyntheticDefaultImports": true
-	}
+  "compilerOptions": {
+    "target": "es2018",
+    "lib": ["dom", "dom.iterable", "es2018"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strictNullChecks": false,
+    "noImplicitAny": false,
+    "noUnusedLocals": true,
+    "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "declaration": true,
+    "noEmit": true
+  },
+  "include": ["src", "examples"]
 }

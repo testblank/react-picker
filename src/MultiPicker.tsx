@@ -3,7 +3,6 @@ import classnames from "classnames";
 
 import MultiPickerMixin from "./MultiPickerMixin";
 
-import "../assets/index.css";
 
 export interface IPickerCol {
   key?: string;

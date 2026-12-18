@@ -109,6 +109,11 @@ npm run build
 While the development server is running, open `/examples/picker.html` or
 `/examples/multi-picker.html` to view the demos.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup instructions and pull request
+guidelines.
+
 ## License
 
 MIT. Based on rmc-picker (MIT).

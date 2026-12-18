@@ -99,7 +99,7 @@ import 'sh-react-picker/style.css';
 ## Development
 
 ```
-npm install
+npm ci
 npm run dev
 npm run typecheck
 npm test

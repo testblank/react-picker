@@ -4,10 +4,11 @@ Thanks for helping improve React Picker. Contributions are welcome through GitHu
 
 ## Set up the project
 
-Use Node.js 18 or newer, then install dependencies:
+The package and its development tooling require Node.js 22.18 or newer. Install
+dependencies with:
 
 ```sh
-npm install
+npm ci
 ```
 
 Run the checks before opening a pull request:
@@ -34,4 +35,4 @@ npm run dev
    and checks you ran.
 
 The GitHub Actions CI workflow runs the type check, tests, and build on pull
-requests for Node.js 18 and 24.
+requests for Node.js 24 and 26.

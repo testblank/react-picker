@@ -1,0 +1,5 @@
+title: React Picker
+description: iOS-style scroll picker for React
+baseurl: "/react-picker"
+theme: minima
+markdown: kramdown

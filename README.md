@@ -7,7 +7,7 @@ iOS-style scroll picker for React (web). A maintained fork of
 
 ## Install
 
-```text
+```sh
 npm install sh-react-picker
 ```
 

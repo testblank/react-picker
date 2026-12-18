@@ -5,6 +5,16 @@ title: React Picker
 
 An iOS-style scroll picker for React.
 
+## Screenshots
+
+### MultiPicker
+
+![MultiPicker demo showing two scrolling columns](assets/multi-picker.png)
+
+### Picker
+
+![Picker demo showing a single scrolling column](assets/picker.png)
+
 ## Install
 
 ```sh
